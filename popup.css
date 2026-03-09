@@ -1,0 +1,248 @@
+:root {
+  color-scheme: light dark;
+  --bg: #0f172a;
+  --panel: #111827;
+  --panel-border: rgba(148, 163, 184, 0.18);
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --primary: #60a5fa;
+  --secondary: #a78bfa;
+  --accent: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --info: #38bdf8;
+  --track: rgba(148, 163, 184, 0.18);
+  --bar: linear-gradient(90deg, #60a5fa, #34d399);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 380px;
+  background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 55%);
+  color: var(--text);
+  font: 14px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app {
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(96, 165, 250, 0.18);
+  color: #bfdbfe;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.panel {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22);
+}
+
+.panel + .panel {
+  margin-top: 12px;
+}
+
+.status {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.status.info {
+  background: rgba(56, 189, 248, 0.14);
+  color: #bae6fd;
+}
+
+.status.success {
+  background: rgba(52, 211, 153, 0.14);
+  color: #bbf7d0;
+}
+
+.status.warning {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+}
+
+.status.error {
+  background: rgba(248, 113, 113, 0.14);
+  color: #fecaca;
+}
+
+.buttonRow {
+  display: flex;
+  gap: 10px;
+}
+
+.buttonRow + .buttonRow {
+  margin-top: 10px;
+}
+
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, filter 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: linear-gradient(135deg, #2563eb, var(--primary));
+}
+
+button.secondary {
+  background: linear-gradient(135deg, #7c3aed, var(--secondary));
+}
+
+button.accent {
+  background: linear-gradient(135deg, #059669, var(--accent));
+}
+
+button.linkish {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.progressBlock {
+  margin-top: 14px;
+}
+
+.progressLabelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.progressTrack {
+  overflow: hidden;
+  width: 100%;
+  height: 10px;
+  background: var(--track);
+  border-radius: 999px;
+}
+
+.progressBar {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bar);
+  transition: width 0.25s ease;
+}
+
+.progressBar.indeterminate {
+  width: 45%;
+  animation: slide 1.25s ease-in-out infinite;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.snapshotList,
+.downloadList {
+  display: grid;
+  gap: 10px;
+}
+
+.snapshotCard,
+.downloadCard {
+  background: rgba(30, 41, 59, 0.74);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.snapshotTitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.snapshotMeta,
+.snapshotDiff {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.downloadActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.downloadActions button {
+  padding: 8px 10px;
+  font-size: 12px;
+}

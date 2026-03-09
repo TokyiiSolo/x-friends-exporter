@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X Friends Exporter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>X Friends Exporter</h1>
+          <p class="subtitle">Export followers and following from your logged-in X account.</p>
+        </div>
+        <span id="hostBadge" class="badge">Checking tab…</span>
+      </header>
+
+      <section class="panel">
+        <div id="statusBox" class="status info">Open an `x.com` or `twitter.com` tab to begin.</div>
+        <div class="buttonRow">
+          <button id="fetchFollowersBtn" class="primary" disabled>Fetch Followers</button>
+          <button id="fetchFollowingBtn" class="secondary" disabled>Fetch Following</button>
+        </div>
+        <div class="buttonRow">
+          <button id="fetchBothBtn" class="accent" disabled>Fetch Both</button>
+        </div>
+
+        <div class="progressBlock">
+          <div class="progressLabelRow">
+            <span id="progressLabel">Idle</span>
+            <span id="progressMeta">0%</span>
+          </div>
+          <div class="progressTrack">
+            <div id="progressBar" class="progressBar"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Last Fetch</h2>
+        <div id="lastFetchEmpty" class="muted">No fetches yet.</div>
+        <div id="lastFetchList" class="snapshotList"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Previous Downloads</h2>
+        <div id="previousDownloads" class="downloadList muted">No previous snapshots available.</div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
